@@ -1,0 +1,274 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  color: #382b35;
+  background: #fffdfd;
+}
+
+.portfolio {
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 48%, #ffffff 0%, #fffafa 35%, transparent 72%),
+    linear-gradient(110deg, #f3d5df 0%, #fffafa 28%, #ffffff 50%, #fffafa 72%, #efd0dc 100%);
+}
+
+.navbar {
+  height: 95px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 10;
+}
+
+.navbar h2 {
+  font-size: 28px;
+  color: #382b35;
+}
+
+.navbar h2 span {
+  color: #d77b9d;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.nav-links a {
+  color: #51444e;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #c16c8c;
+}
+
+.resume-btn {
+  text-decoration: none;
+  background: #d77b9d;
+  color: white;
+  padding: 13px 24px;
+  border-radius: 30px;
+  transition: 0.3s;
+}
+
+.resume-btn:hover {
+  background: #bd6989;
+  transform: translateY(-2px);
+}
+
+.interactive-hero {
+  min-height: calc(100vh - 145px);
+  display: grid;
+  grid-template-columns: 0.8fr 1.5fr;
+  align-items: center;
+  padding: 20px 7% 0;
+  gap: 10px;
+}
+
+.intro {
+  z-index: 2;
+}
+
+.eyebrow {
+  color: #bd6989;
+  letter-spacing: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.intro h1 {
+  font-size: clamp(42px, 5vw, 65px);
+  line-height: 1.1;
+  margin-bottom: 15px;
+}
+
+.intro h1 span {
+  color: #d77b9d;
+}
+
+.intro h2 {
+  font-size: 23px;
+  font-weight: 500;
+  color: #665563;
+  margin-bottom: 35px;
+}
+
+.instruction {
+  color: #bd6989;
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.hint {
+  color: #95818e;
+  font-size: 14px;
+}
+
+.character-stage {
+  width: 100%;
+  height: min(690px, 75vh);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.animated-character {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 18px 25px #a76b8020);
+}
+
+.character-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 4;
+}
+
+.left-zone {
+  left: 0;
+  width: 30%;
+}
+
+.center-zone {
+  left: 30%;
+  width: 40%;
+}
+
+.right-zone {
+  right: 0;
+  width: 30%;
+}
+
+.character-message {
+  position: absolute;
+  bottom: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  white-space: nowrap;
+  color: #a95f7c;
+  background: #ffffffd9;
+  border: 1px solid #f1d6e0;
+  border-radius: 25px;
+  padding: 10px 20px;
+  font-size: 14px;
+  box-shadow: 0 5px 20px #b97a9020;
+  pointer-events: none;
+}
+
+.explore-cue {
+  text-align: center;
+  padding: 15px 20px 40px;
+}
+
+.explore-cue a {
+  color: #bd6989;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.content-section {
+  min-height: 250px;
+  padding: 80px 10%;
+  text-align: center;
+  background: #fffafa;
+  border-top: 1px solid #f4e1e8;
+}
+
+.content-section h2 {
+  color: #bd6989;
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+.content-section p {
+  color: #756a72;
+  line-height: 1.8;
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    height: auto;
+    padding: 20px 6%;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    gap: 20px;
+    padding-bottom: 8px;
+  }
+
+  .resume-btn {
+    padding: 10px 16px;
+  }
+
+  .interactive-hero {
+    min-height: auto;
+    grid-template-columns: 1fr;
+    padding: 45px 6% 0;
+    text-align: center;
+  }
+
+  .intro h1 {
+    font-size: 45px;
+  }
+
+  .intro h2 {
+    font-size: 20px;
+  }
+
+  .character-stage {
+    height: 65vh;
+    min-height: 400px;
+    max-height: 600px;
+  }
+
+  .left-zone,
+  .right-zone {
+    display: none;
+  }
+
+  .center-zone {
+    left: 0;
+    width: 100%;
+  }
+
+  .character-message {
+    bottom: 0;
+    font-size: 12px;
+  }
+
+  .explore-cue {
+    padding-top: 35px;
+  }
+}

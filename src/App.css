@@ -1,0 +1,216 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: 72px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: #fffafaeb;
+  border-bottom: 1px solid #f4e1e8;
+  backdrop-filter: blur(10px);
+}
+
+.brand {
+  font-size: 26px;
+  font-weight: 700;
+  color: #382b35;
+  text-decoration: none;
+}
+
+.brand span { color: #c4577f; }
+
+.nav-links {
+  display: flex;
+  gap: 26px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.nav-links a {
+  color: #51444e;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 8px 0;
+}
+
+.nav-links a:hover { color: #a94368; }
+
+/* Hero */
+.hero {
+  background: linear-gradient(105deg, #e5afc0 0%, #f7e3ea 22%, #fffdfd 50%, #f7e3ea 78%, #dfa6b9 100%);
+  padding-top: 8px;
+}
+
+/* 16:9 box that always fits on screen, so head and laptop are never cropped */
+.stage {
+  position: relative;
+  width: min(100%, calc((100svh - 250px) * 16 / 9), 1440px);
+  min-width: min(100%, 720px);
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
+}
+
+.stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* feather the frame edges into the page gradient */
+  mask-image:
+    linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
+    linear-gradient(to bottom, transparent, #000 4%);
+  mask-composite: intersect;
+}
+
+.bubble {
+  position: absolute;
+  top: 58%;
+  right: 3%;
+  max-width: 22%;
+  padding: 10px 18px;
+  text-align: center;
+  font-size: clamp(12px, 1.2vw, 16px);
+  font-weight: 500;
+  color: #8f3f5f;
+  background: #fffffff0;
+  border: 1px solid #f1d6e0;
+  border-radius: 22px;
+  box-shadow: 0 8px 24px #8f3f5f26;
+  pointer-events: none;
+}
+
+/* the artwork and the line below already give the instruction */
+.stage[data-action='idle'] .bubble { visibility: hidden; }
+
+.intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px 40px;
+  padding: 18px 6% 26px;
+  background: #ffffffa8;
+}
+
+.intro h1 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.15; }
+.role { color: #a94368; font-weight: 600; font-size: 18px; }
+.lead { color: #665563; max-width: 560px; }
+.actions { display: grid; gap: 12px; }
+
+.instruction {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #a94368;
+  font-weight: 600;
+}
+
+.pulse {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #c4577f;
+  animation: pulse 1.8s ease-out infinite;
+}
+
+@keyframes pulse {
+  from { box-shadow: 0 0 0 0 #c4577f88; }
+  to { box-shadow: 0 0 0 12px #c4577f00; }
+}
+
+.on-touch { display: none; }
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.button {
+  display: inline-block;
+  padding: 11px 22px;
+  border: 1px solid #a94368;
+  border-radius: 30px;
+  background: #a94368;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.button:hover { transform: translateY(-2px); box-shadow: 0 8px 18px #a9436833; }
+.button.ghost { background: transparent; color: #a94368; }
+
+/* Sections */
+.section { max-width: 1200px; margin: 0 auto; padding: 72px 6% 8px; }
+.section > h2 { font-size: 32px; color: #a94368; margin-bottom: 28px; text-align: center; }
+.grid { display: grid; gap: 20px; }
+.grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.prose { display: grid; gap: 16px; align-content: start; color: #665563; font-size: 18px; }
+
+.card {
+  list-style: none;
+  padding: 26px;
+  background: #fff;
+  border: 1px solid #f1d6e0;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px #b97a9014;
+  overflow-wrap: anywhere;
+}
+
+.card h3 { font-size: 19px; line-height: 1.35; margin-bottom: 12px; }
+.card p { color: #665563; }
+.kicker { font-size: 13px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #a94368 !important; margin-bottom: 8px; }
+.spaced { margin-top: 20px; }
+.points { padding-left: 18px; margin: 12px 0; color: #665563; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
+.tags li { padding: 4px 12px; border-radius: 20px; background: #fbeaf0; color: #7d3552; font-size: 14px; }
+
+.more { text-align: center; margin-top: 24px; }
+.more a, .contact-list a { color: #a94368; font-weight: 500; }
+
+.contact-list { display: grid; gap: 18px; align-content: start; }
+.contact-list span { display: block; font-size: 13px; color: #8a7782; }
+
+.form { display: grid; gap: 14px; }
+.form label { display: grid; gap: 6px; font-weight: 500; }
+.form input, .form textarea { padding: 10px 14px; border: 1px solid #e8c6d3; border-radius: 12px; background: #fffdfd; resize: vertical; }
+.form .button { justify-self: start; }
+.form-note { font-size: 14px; }
+
+footer { text-align: center; padding: 56px 20px 32px; color: #8a7782; font-size: 14px; }
+
+@media (max-width: 1024px) {
+  .navbar { height: auto; flex-direction: column; gap: 2px; padding: 10px 5% 4px; }
+  .nav-links { max-width: 100%; gap: 20px; }
+  .grid.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stage { width: 100%; min-width: 0; }
+}
+
+/* Phones and touch screens: centre experience only */
+@media (max-width: 768px), (hover: none) {
+  .on-desktop { display: none; }
+  .on-touch { display: inline; }
+  .stage {
+    width: min(100%, 600px);
+    min-width: 0;
+    aspect-ratio: 760 / 720;
+    cursor: pointer;
+  }
+  .stage canvas { mask-image: linear-gradient(to right, transparent, #000 2%, #000 98%, transparent); }
+  .stage[data-action='idle'] .bubble { visibility: visible; }
+  .bubble { top: auto; bottom: 2%; right: auto; left: 50%; translate: -50% 0; max-width: 92%; width: max-content; font-size: 13px; }
+  .intro { justify-content: center; text-align: center; }
+  .instruction, .buttons { justify-content: center; }
+}
+
+@media (max-width: 640px) {
+  html { scroll-padding-top: 130px; }
+  .nav-links { flex-wrap: wrap; justify-content: center; gap: 0 18px; overflow: visible; }
+  .grid.two, .grid.three { grid-template-columns: minmax(0, 1fr); }
+  .section { padding-top: 52px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse { animation: none; }
+}
